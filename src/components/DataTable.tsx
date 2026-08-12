@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Filter } from 'lucide-react';
 
 interface DataTableProps {
   data: any[];
@@ -8,6 +8,8 @@ interface DataTableProps {
 
 export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [columnFilters, setColumnFilters] = useState<Record<string, string>>({});
+  const [showFilters, setShowFilters] = useState(false);
 
   if (!data || data.length === 0) {
     return (
@@ -17,14 +19,33 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
     );
   }
 
-  // Filter data based on search term
-  const filteredData = data.filter((row) =>
-    columns.some((col) =>
+  const handleColumnFilterChange = (column: string, value: string) => {
+    setColumnFilters((prev) => ({
+      ...prev,
+      [column]: value,
+    }));
+  };
+
+  // Filter data based on global search term AND column-specific filters
+  const filteredData = data.filter((row) => {
+    // 1. Global Search
+    const matchesGlobal = columns.some((col) =>
       String(row[col] || '')
         .toLowerCase()
         .includes(searchTerm.toLowerCase())
-    )
-  );
+    );
+    
+    // 2. Column Filters
+    const matchesColumns = columns.every((col) => {
+      const filterValue = columnFilters[col];
+      if (!filterValue) return true; // If no filter for this column, it passes
+      return String(row[col] || '')
+        .toLowerCase()
+        .includes(filterValue.toLowerCase());
+    });
+
+    return matchesGlobal && matchesColumns;
+  });
 
   return (
     <div className="data-table-container">
@@ -33,13 +54,37 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
           <Search className="search-icon" size={18} />
           <input
             type="text"
-            placeholder="Search data..."
+            placeholder="Search all data..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="table-info">
-          Showing {filteredData.length} entries
+        
+        <div className="controls-right" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+          <button 
+            className="filter-toggle-btn"
+            onClick={() => setShowFilters(!showFilters)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              background: showFilters ? 'var(--accent-color)' : 'var(--bg-tertiary)',
+              color: showFilters ? 'white' : 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
+              padding: '0.5rem 1rem',
+              borderRadius: 'var(--radius-md)',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              fontSize: '0.875rem'
+            }}
+          >
+            <Filter size={16} />
+            {showFilters ? 'Hide Column Filters' : 'Show Column Filters'}
+          </button>
+
+          <div className="table-info">
+            Showing {filteredData.length} entries
+          </div>
         </div>
       </div>
 
@@ -48,7 +93,31 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
           <thead>
             <tr>
               {columns.map((col, idx) => (
-                <th key={idx}>{col}</th>
+                <th key={idx}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <span>{col}</span>
+                    {showFilters && (
+                      <input
+                        type="text"
+                        placeholder={`Filter...`}
+                        value={columnFilters[col] || ''}
+                        onChange={(e) => handleColumnFilterChange(col, e.target.value)}
+                        style={{
+                          width: '100%',
+                          minWidth: '100px',
+                          background: 'var(--bg-secondary)',
+                          border: '1px solid var(--border-color)',
+                          color: 'var(--text-primary)',
+                          padding: '0.35rem 0.5rem',
+                          borderRadius: '4px',
+                          fontSize: '0.75rem',
+                          outline: 'none',
+                          fontWeight: 'normal'
+                        }}
+                      />
+                    )}
+                  </div>
+                </th>
               ))}
             </tr>
           </thead>
