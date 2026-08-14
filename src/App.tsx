@@ -61,7 +61,7 @@ function App() {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center py-12 px-4 sm:px-8">
       <header className="mb-12 text-center animate-in fade-in slide-in-from-top-4 duration-700">
         <div className="flex items-center justify-center gap-3 mb-3">
-          <FileSpreadsheet size={40} className="text-blue-500" />
+          <FileSpreadsheet size={40} className="text-emerald-500" />
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
             ExcelFlow
           </h1>

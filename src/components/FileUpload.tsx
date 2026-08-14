@@ -44,7 +44,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload }) => {
       <div
         className={`relative group flex flex-col items-center justify-center p-12 text-center border-2 border-dashed rounded-2xl transition-all duration-300 ease-out bg-slate-900/50 backdrop-blur-sm
           ${isDragging 
-            ? 'border-blue-500 bg-blue-500/10 scale-[1.02] shadow-xl shadow-blue-500/10' 
+            ? 'border-emerald-500 bg-emerald-500/10 scale-[1.02] shadow-xl shadow-emerald-500/10' 
             : 'border-slate-700 hover:border-slate-500 hover:bg-slate-800/50 shadow-lg shadow-black/20'
           }
         `}
@@ -54,7 +54,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload }) => {
         onDrop={handleDrop}
       >
         <div className="flex flex-col items-center gap-4 pointer-events-none">
-          <div className={`p-4 rounded-full transition-colors duration-300 ${isDragging ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-blue-50 group-hover:bg-slate-700 group-hover:text-blue-400'}`}>
+          <div className={`p-4 rounded-full transition-colors duration-300 ${isDragging ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-emerald-50 group-hover:bg-slate-700 group-hover:text-emerald-400'}`}>
             <UploadCloud size={48} className={isDragging ? 'scale-110 transition-transform duration-300' : 'transition-transform duration-300'} />
           </div>
           
@@ -71,7 +71,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload }) => {
         </div>
 
         <label className="relative cursor-pointer z-10 group/btn">
-          <span className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200 bg-blue-600 rounded-lg shadow-md hover:bg-blue-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/25 active:translate-y-0 active:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900">
+          <span className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200 bg-emerald-600 rounded-lg shadow-md hover:bg-emerald-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/25 active:translate-y-0 active:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-900">
             Browse Files
           </span>
           <input

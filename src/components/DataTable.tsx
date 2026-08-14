@@ -83,14 +83,14 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
             placeholder="Search all data... (Cmd/Ctrl+F)"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-900 border border-slate-700 text-slate-200 py-2.5 pl-10 pr-4 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder:text-slate-400 shadow-sm"
+            className="w-full bg-slate-900 border border-slate-700 text-slate-200 py-2.5 pl-10 pr-4 rounded-lg outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-400 shadow-sm"
           />
         </div>
         
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full sm:w-auto">
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 ${showFilters ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20 hover:bg-blue-500 hover:border-blue-500' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 hover:border-slate-600 shadow-sm'}`}
+            className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 ${showFilters ? 'bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-500 hover:border-emerald-500' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 hover:border-slate-600 shadow-sm'}`}
             title="Cmd/Ctrl+Shift+F"
           >
             <Filter size={16} />
@@ -117,7 +117,7 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
                         placeholder={`Filter...`}
                         value={columnFilters[col] || ''}
                         onChange={(e) => handleColumnFilterChange(col, e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-md text-xs outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:bg-slate-900 transition-all font-normal placeholder:text-slate-400 shadow-inner"
+                        className="w-full bg-slate-900/50 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-md text-xs outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:bg-slate-900 transition-all font-normal placeholder:text-slate-400 shadow-inner"
                       />
                     )}
                   </div>
@@ -150,7 +150,7 @@ export const DataTable: React.FC<DataTableProps> = ({ data, columns }) => {
                         setSearchTerm('');
                         setColumnFilters({});
                       }}
-                      className="mt-6 px-5 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-700 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 shadow-sm hover:shadow"
+                      className="mt-6 px-5 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-700 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 shadow-sm hover:shadow"
                     >
                       Clear all filters
                     </button>
